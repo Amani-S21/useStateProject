@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
+  const [nom, setNom] = useState("");
+  const [postnom, setPostnom] = useState("");
+
+  const [newname, setNewName] = useState("Amani");
+  const [newLastname, setNewLastName] = useState("Tunga");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setNewName(nom);
+    setNewLastName(postnom);
+    setNom("");
+    setPostnom("");
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Affichage nom={newname} postnom={newLastname} />
+      <Form nom={nom} postnom={postnom} setNom={setNom} setPostnom={setPostnom} handleSubmit={handleSubmit}/>
     </div>
   );
 }
 
-export default App;
+function Affichage({ nom, postnom }) {
+  return (
+    <h2>Hello {nom} {postnom} !</h2>
+  );
+}
+
+function Form({ nom, postnom, setNom, setPostnom, handleSubmit }) {
+  return (
+    <form onSubmit={handleSubmit}>
+      <input placeholder="Entrer le nom" value={nom} onChange={(e) => setNom(e.target.value)}/>
+      <input placeholder="Entrer le post nom" value={postnom} onChange={(e) => setPostnom(e.target.value)}/>
+      <button>Soumettre</button>
+    </form>
+  );
+}
